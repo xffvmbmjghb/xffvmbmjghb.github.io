@@ -1,0 +1,151 @@
+/* The launcher and all utility views share the handset's inset display. */
+#display:has(#apps.active .ink) #swipe{color:#fff}
+#display:has(#apps.active .paper) #status{color:#17171c}
+#apps .utility{font-variant-numeric:tabular-nums}
+#apps .ink{color:white;background:#08080a}
+#apps .paper{color:#14141a}
+.utility .appHead{position:relative;height:25.2cqw;text-align:center;padding:15.2cqw 14cqw 0;font-weight:600}
+.utility .appHead button{position:absolute;left:3cqw;bottom:0;width:12cqw;height:12.4cqw;color:var(--action,#1680fa)}
+#apps .appHead svg{width:7cqw;height:7cqw}
+.u-wallet .mini{padding-top:2cqw}
+
+/* The same 393-point design as the home screen, isolated from the Bus+
+   sheets, in-game browser and album player. */
+#apps .stack.ios{inset:0 auto auto 0;padding:52px 0 26px;color:#101014;background:white;color-scheme:light}
+#apps .ios:is(.clock,.bearing,.camera){background:#000;color:white;color-scheme:dark}
+#apps .ios.settings{background:#f2f2f7}
+#apps .ios svg{width:var(--glyph,23px);height:var(--glyph,23px)}
+#apps .ios input,#apps .ios textarea{border:0;outline:0;background:none;min-width:0;padding:0;user-select:text;-webkit-user-select:text;font-size:16px;font-family:inherit;color:inherit}
+#apps .ios button{font-size:inherit}
+#apps .ios nav{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;padding:0 17px;min-height:54px;text-align:center;font-size:17px}
+#apps .ios nav b{font-weight:640}
+#apps .ios .scroll{overflow:auto;flex:1;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;min-height:0}
+#apps .ios h1{font-size:33px;font-weight:700;margin:8px 0 18px;letter-spacing:-.9px}
+#apps .ios .round,#apps .ios .pill{display:grid;place-items:center;height:43px;border-radius:30px;background:#88888e21;box-shadow:inset 0 1px 1px #fff5,0 2px 7px #0000000f}
+#apps .ios .round{width:43px}
+#apps .ios .pill{padding:0 19px;align-self:center;font-weight:550}
+#apps .ios footer,#apps .ios form{flex:none;display:flex;align-items:center;gap:12px;padding:10px 18px;justify-content:space-between}
+#apps .ios form input{flex:1}
+#apps .view{width:100%;aspect-ratio:3/4;position:relative;margin-top:11px}
+#viewfinder{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.lenses{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);display:flex;background:#17171799;backdrop-filter:blur(12px);padding:4px;gap:6px;border-radius:40px}
+.lenses button{height:38px;width:38px;font-size:14px;font-weight:630;border-radius:25px}
+#apps .lenses .sel{background:#ffffff42;color:#ffda17;font-size:16px}
+.modes{text-align:center;font-size:14px;font-weight:600;color:#ffda17;margin-top:14px}
+.shutterRow{display:flex;justify-content:space-between;align-items:center;margin:12px 30px}
+.shutterRow button:first-child,.shutterRow img{width:50px;height:50px;object-fit:cover;border-radius:11px;background:#242428}
+.shutterRow [data-do=shutter]{border-radius:50%;background:#fff;width:70px;height:70px;box-shadow:0 0 0 4px #000,0 0 0 7px #fff}
+.shutterRow [data-do=shutter]:active{transform:scale(.88)}
+.photos small{text-align:center;font-size:13px;color:#82828b}
+.still{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+.still img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.thumbnails{display:flex;overflow:auto;gap:3px;position:relative;scrollbar-width:none;padding:7px 12px}
+.thumbnails img{display:block;width:38px;height:48px;object-fit:cover}
+.thumbnails button.selected{margin:0 7px;outline:2px solid #008aff}
+.clockBody,.settingsBody,.safari,.calBody,.tasks{padding:0 21px 20px}
+.city{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:27px;border-top:1px solid #343438}
+.city small,.profile small,.readLink small,.task small{display:block;color:#8c8c92;font-size:14px;margin:4px 0}
+.city b{font-size:53px;letter-spacing:-1.8px;font-weight:280;font-variant-numeric:tabular-nums}
+.clocktabs{background:#1b1b1de8;margin:12px;border-radius:48px}
+#apps .clocktabs button{flex:1;gap:5px;color:#aeaeb2}
+#apps .clocktabs button.active{color:#ff9f0a}
+.switch{width:54px;height:32px;border-radius:30px;padding:3px;background:#333}
+.switch:before{content:'';border-radius:50%;height:26px;width:26px;background:white;justify-self:start}
+.switch.on{background:#34c759}.switch.on:before{justify-self:end}
+#stopTime,#timerLeft,.duration{text-align:center;font-size:73px;letter-spacing:-2px;font-weight:210;margin:94px auto;font-variant-numeric:tabular-nums}
+.duration,#display #minutes{font-size:37px;text-align:center}
+#display #minutes{width:97px;border-bottom:1px solid #666}
+.timers,.laprow,.month{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #8885;padding-bottom:10px}
+#apps :is(.start,.stop,.lap){width:77px;height:77px;border-radius:50%;background:#303032}
+#apps .start{color:#39d45d;background:#12351b}
+#apps .stop{color:#ff453a;background:#3b1513}
+#timerLeft+button,.duration+button{margin:auto}
+#apps .month h1{font-size:28px;margin-right:auto}
+#apps .calendar button,#apps .today{color:#ff3831}
+.days{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;gap:9px 1px;margin-top:14px}
+.days small{font-size:13px;color:#74747a}
+#apps .days button{width:39px;height:39px;color:#222;font-size:19px;border-radius:50%}
+#apps .days button.today{color:#f33}
+#apps .days button.sel{color:#fff;background:#ff3831}
+.calBody p{margin-top:26px;border-bottom:1px solid #ddd;padding-bottom:12px}
+.event{background:#e5f2ff;border-left:4px solid #0a84ff;border-radius:6px;padding:14px;display:flex;gap:21px;margin:7px auto}
+.event.night{background:#efebff;border-color:#9757ef}
+.bearing .dial{position:relative;width:344px;height:344px;overflow:hidden;align-self:center;margin:72px auto 47px}
+.bearing .dial i{position:absolute;top:0;left:50%;width:3px;height:45px;background:white}
+.bearing .dial:before,.bearing .dial:after{content:'';position:absolute;top:50%;left:42%;width:16%;height:1px;background:#fff8}
+.bearing .dial:after{transform:rotate(90deg)}
+#angle{text-align:center;font-size:49px;font-weight:320;margin-bottom:16px}
+#coord,.bearing small,.notes small{text-align:center;margin:3px 0}
+#apps .notes nav,#apps .notes footer{color:#c58900}
+.notes small{font-size:13px;color:#96969b}
+#display #notes{flex:1;resize:none;padding:19px 25px;font-size:18px;line-height:1.58;caret-color:#e6ac16}
+#notes::first-line{font-size:26px;font-weight:650}
+#apps .tasks h1{color:#0a84ff}
+.tasks h1 span{float:right}
+.task{display:flex;align-items:start;gap:12px;width:100%;text-align:left;font-size:18px;padding-top:14px}
+.task i{height:24px;width:24px;border:2px solid #c8c8ce;border-radius:50%;flex:none;display:grid;place-items:center}
+.task span{border-bottom:1px solid #ddd;flex:1;overflow-wrap:anywhere;padding-bottom:12px}
+.done i{background:#0a84ff;color:white;border:2px solid white;outline:1px solid #0a84ff}
+.task.done:not([data-do=remind]) span{color:#999;text-decoration:line-through}
+#todo{color:#0a84ff}
+.profile,.prefs,.readLink{border-radius:24px;background:white;margin-bottom:24px}
+.profile,.pref,.readLink,.result{display:flex;align-items:center;gap:13px;padding:18px;font-weight:520;font-size:18px}
+.profile i,.avatars{height:61px;width:61px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#b7c3d2,#838e9f);color:white}
+.profile div{font-size:21px}
+.pref,.result{width:100%;border-bottom:1px solid #c2c2c657;letter-spacing:-.3px;padding:10px 16px;font-size:17px;font-weight:460}
+.pref i{width:31px;height:31px;border-radius:8px;display:grid;place-items:center;color:white}
+.pref span,.result svg{margin-left:auto;color:#85858a}
+.pref>svg{color:#bcbcc0}
+.pref:last-child{border:0}
+#apps .messages nav{min-height:86px;box-shadow:0 5px 22px #0000000b;font-size:13px}
+.avatars{margin:0 auto 6px;width:48px;height:48px;font-size:22px}
+.conversation{padding:20px}
+.conversation small,.conversation em{display:block;font-size:12px;text-align:center;color:#888;font-style:normal}
+.conversation em{text-align:left;margin:14px 0 2px 14px}
+.conversation p,.pinMessage{max-width:79%;background:#e9e9ed;border-radius:23px;padding:10px 16px;margin:4px 0;font-size:17px;line-height:1.38;overflow-wrap:anywhere;width:fit-content}
+.conversation p.out,#apps [data-do=send]{margin-left:auto;background:#0784fd;color:white}
+#apps .pinMessage{background:#dff0e2;color:#13784e;display:flex;gap:7px}
+#apps #compose,#apps #address{margin:8px 17px;border-radius:38px;background:#fff;border:1px solid #ddd;padding:6px 8px 6px 16px;box-shadow:0 5px 18px #0001}
+#compose .round{box-shadow:none;background:none;width:27px}
+#apps [data-do=send]{width:33px;height:33px}
+#apps .ios .result{padding:16px 22px}
+#apps .ios [hidden]{display:none}
+#apps #lookup{border-radius:11px;background:#80808042;margin:8px 14px;padding:7px 11px}
+#apps .ios .clocktabs button{font-size:14px}
+#apps .ios .clocktabs small{white-space:nowrap}
+#apps .ios .task{font-size:18px}
+#apps .ios .start{background:#12351b}
+#apps .ios .stop{background:#3b1513}
+#apps .ios .lenses button{font-size:14px}
+#apps .ios .thumbnails{flex-shrink:0}
+#apps .ios .thumbnails button{flex:none}
+#apps .ios .thumbnails img{height:48px;width:38px}
+#apps .ios .still{grid-template-rows:minmax(0,1fr) 34px;text-decoration:none}
+#apps .ios .paperButton{height:43px;border-radius:22px;background:#f0f0f4;margin:8px auto;padding:0 19px}
+#apps .ios #viewfinder{width:100%;height:100%;display:block}
+#apps .ios .view{flex:none}
+#apps .ios .month{gap:5px}
+#apps .ios .event{width:100%;text-align:left}
+#apps .ios .event b{overflow-wrap:anywhere}
+#apps .ios .profile{overflow-wrap:anywhere}
+#apps .ios .profile i{flex:none}
+#apps .ios .prefs{overflow:hidden}
+#apps .ios .profile div{min-width:0}
+#apps .ios .settingsBody .prefs button{font-size:17px}
+#apps .ios .conversation p{white-space:pre-wrap}
+#apps .ios div.avatars{overflow:hidden}
+.avatars img{width:100%}
+#apps .ios .conversation .pinMessage{display:flex;gap:7px}
+#apps .ios .conversation footer{padding:12px 0}
+#apps .ios .conversation footer button{color:#007aff}
+#apps .ios #compose input{font-size:16px}
+#apps .ios .event small{color:inherit}
+#apps .ios .notesLog{margin:8px 18px;padding:12px;background:#fff5cf;border-radius:16px;color:#82651c}
+#apps .ios .historyRow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #ddd;padding:12px 0}
+#apps .ios .historyRow small{white-space:nowrap;color:#757579}
+#apps .ios #needle svg{width:100%;height:100%}
+#apps .ios .round{color:inherit;text-decoration:none}
+#apps .ios .notesLog{display:flex;gap:8px;justify-content:center}
+#apps .ios.messages nav b button{margin:auto}
+#apps .ios .lenses{color:white}
+#apps .ios .thumbnails button{border:0}

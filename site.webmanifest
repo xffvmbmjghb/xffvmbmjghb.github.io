@@ -1,0 +1,21 @@
+{
+  "name": "台北車站 BL12 · 板南線月台漫遊",
+  "short_name": "台北車站 BL12",
+  "start_url": "/",
+  "lang": "zh-Hant",
+  "display": "browser",
+  "background_color": "#10365d",
+  "theme_color": "#101216",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

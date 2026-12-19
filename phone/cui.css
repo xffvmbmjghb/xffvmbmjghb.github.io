@@ -1,0 +1,46 @@
+/* 脆: a text-first feed in the handset's iOS style (393 px design width). */
+#apps .stack.cui{--cui:#e07c0e;--ink:#15161a;--muted:#8a8f98;--line:#eceef1;background:#fff;color:var(--ink);color-scheme:light}
+#display:has(.stack.cui) #status{color:#15161a}
+#apps .cui nav{flex:none}
+#apps .cui nav .cuiMark{font-size:25px;font-weight:800;color:var(--cui);letter-spacing:0}
+#apps .cui nav .round{background:none;box-shadow:none}
+#apps .cui svg{width:20px;height:20px;flex:none}
+#apps .cui nav svg{width:23px;height:23px}
+.cuiTabs{display:flex;flex:none;border-bottom:1px solid var(--line)}
+.cuiTabs button{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;height:42px;font-size:15px;font-weight:560;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.cuiTabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.cuiTabs small{min-width:18px;padding:0 5px;border-radius:9px;background:#eceef1;color:#5f646d;font-size:11.5px;line-height:18px;font-weight:700}
+#apps .cuiFeed{padding-bottom:30px}
+.cuiPost{display:flex;gap:11px;padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+.cuiPost.about{background:linear-gradient(#fff6e6,#fff 75%)}
+.cuiFace{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(145deg,hsl(var(--h) 72% 64%),hsl(calc(var(--h) + 28) 60% 42%));text-shadow:0 1px 2px #0003}
+.cuiBody{flex:1;min-width:0}
+.cuiOpen{display:block;width:100%;text-align:left;place-items:normal}
+.cuiHead{display:flex;align-items:baseline;gap:6px;min-width:0}
+.cuiHead b{font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:58%}
+.cuiHead span{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cuiHead time{margin-left:auto;padding-left:4px;font-size:13px;color:var(--muted);white-space:nowrap;flex:none}
+.cuiYou{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:2px 8px 2px 6px;border-radius:10px;background:#fde5c6;color:#934703;font-size:12px;font-weight:650}
+#apps .cui .cuiYou svg{width:13px;height:13px}
+.cuiNear{display:block;margin-top:4px;font-size:12.5px;color:var(--cui);font-weight:560}
+.cuiText{display:block;margin-top:4px;font-size:15.5px;line-height:1.46;overflow-wrap:anywhere}
+.cuiShot{display:block;width:62%;height:auto;aspect-ratio:3/4;margin-top:9px;border-radius:14px;border:1px solid #0000000f;background:#e9e7e2;object-fit:cover}
+.thread .cuiShot{width:100%}
+#apps .cui .cuiPost footer{display:flex;align-items:center;justify-content:flex-start;gap:18px;margin-top:6px;padding:0;color:#5f646d;font-size:13.5px}
+.cuiLike,.cuiTalk{display:inline-flex!important;align-items:center;gap:5px;min-height:32px}
+.cuiLike[aria-pressed=true]{color:#ef4b2d}
+.thread h2{font-size:14px;font-weight:650;color:var(--muted);padding:14px 16px 4px;margin:0}
+.cuiReply{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.cuiReply .cuiFace{width:30px;height:30px;font-size:13px}
+.cuiReply>div{flex:1;min-width:0}
+.cuiReply p{font-size:14.5px;line-height:1.42;margin:2px 0 0;overflow-wrap:anywhere}
+.cuiReply small{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;color:var(--muted)}
+#apps .cui .cuiReply small svg{width:13px;height:13px}
+.cuiEmpty{padding:28px 16px;margin:0;text-align:center;color:var(--muted);font-size:14.5px}
+.cuiFresh{position:absolute;top:156px;left:50%;transform:translateX(-50%);z-index:2;padding:8px 16px;border-radius:18px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;box-shadow:0 6px 18px #0003;white-space:nowrap}
+.cuiFresh[hidden]{display:none}
+/* New posts about the player: a count on the handset button and on the app icon. */
+#buttons #phone{position:relative}
+#buttons #phone[data-cui]::after{content:attr(data-cui);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3b30;color:#fff;font:700 11px/18px -apple-system,system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fdfbf5;pointer-events:none}
+#launcher [data-do=cui]{position:relative}
+#launcher [data-do=cui][data-badge]::after{content:attr(data-badge);position:absolute;top:-7px;left:calc(50% + 20px);min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#ff3b30;color:#fff;font-size:13px;font-weight:600;line-height:22px;text-align:center;box-shadow:0 1px 3px #0003;pointer-events:none}

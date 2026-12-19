@@ -1,0 +1,48 @@
+/* Upper-right system gesture. Leave the rest of the status bar
+   transparent to pointer events on short map screens. */
+#quick{width:27cqw;height:12.4cqw;pointer-events:auto;touch-action:none;margin-right:-4cqw}
+#controls{position:absolute;inset:0;background:linear-gradient(165deg,#192134af,#0d1c2ac7 62%,#2d262ac7);color:#fff;display:grid;place-items:center;touch-action:none}
+#display:has(#controls:not([hidden])) :is(#apps.active,#home){filter:blur(16px) saturate(1.24)}
+#controls .playing:has(img[src]){background:linear-gradient(126deg,var(--color,#3e4964),#2831449c)}
+#controls[hidden]{display:none}
+#surface:after{content:'';position:absolute;inset:0;background:#010207;opacity:var(--shade,0);pointer-events:none}
+#display #controls:not([hidden])~#status{background:transparent;color:white;backdrop-filter:none;-webkit-backdrop-filter:none}
+#display #controls:not([hidden])~#swipe{color:white}
+/* Daan's 4 × 75 point quick controls. Retain the album transport,
+   departure reminder and live route details from the bus handset. */
+#controls{background:#0f1828b5;backdrop-filter:blur(32px) saturate(1.4);-webkit-backdrop-filter:blur(32px) saturate(1.4)}
+#controls .slab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:19.08cqw;gap:3.05cqw;width:85.75cqw}
+#controls .slab>*{background:#e0e1ff44;border-radius:9.16cqw;box-shadow:inset 0 .25cqw .25cqw #fffa,inset 0 -.25cqw .51cqw #fff3;min-width:0}
+#controls .slab>:is(button,[data-quick=sound]){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw;font-size:3cqw}
+#controls .slab>:is(button,[data-quick=sound]):not([data-quick=route]):after{content:attr(title)}
+#controls .slab>button[hidden]{display:none}
+#controls .slab>:is(button[aria-pressed=true],.enabled){color:#087cff;background:white}
+#controls :is(button,[data-quick=sound]) svg{width:7.4cqw;height:7.4cqw}
+#controls .slab>[data-quick=sound]{grid-area:1/1/3/3;font-size:4.07cqw}
+#controls [data-quick=sound] svg{width:10.18cqw;height:10.18cqw}
+#controls .slab>.playing{grid-area:1/3/3/5;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:1.3cqw;padding:2.8cqw}
+#controls [data-quick=music]{display:flex;flex-direction:column;gap:1.6cqw;width:100%;align-items:center}
+#controls [data-quick=music] img{width:12cqw;height:12cqw;border-radius:2cqw}
+#controls button span{width:100%;min-width:0;overflow:hidden}
+#controls button b,#controls button small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#controls button b{font-size:4.1cqw;font-weight:540;line-height:1.3}
+#controls button small{font-size:3.1cqw;opacity:.77;line-height:1.4}
+#controls .skip{display:flex;align-items:center;justify-content:center;gap:1cqw}
+#controls .skip button{width:10cqw;height:9cqw}
+#controls [data-quick=prev] svg{transform:rotate(180deg)}
+#controls .skip svg{width:5.5cqw;height:5.5cqw}
+#controls [data-quick=play] svg{width:7.2cqw;height:7.2cqw}
+#controls .slab .dial{position:relative;grid-row:3/5;overflow:hidden;background:#15161b8a}
+#controls .slab .dial:has([data-dial=brightness]){grid-column:3}
+#controls .slab .dial:has([data-dial=volume]){grid-column:4}
+#controls .dial span{position:absolute;inset:auto 0 0;height:var(--fill);background:white;pointer-events:none}
+#controls .dial svg{width:6.6cqw;height:6.6cqw;position:absolute;bottom:5cqw;left:6.2cqw;color:#82848a;pointer-events:none}
+#controls .dial input{position:absolute;inset:0;cursor:ns-resize;touch-action:none;width:100%;height:100%;margin:0;writing-mode:vertical-lr;direction:rtl;opacity:.001}
+#controls .dial:focus-within{outline:1px solid #fffd;outline-offset:.65cqw}
+#controls .slab>[data-quick=route]{display:flex;flex-direction:row;grid-column:1/-1;gap:2.6cqw;padding:0 5cqw;text-align:left}
+#controls [data-quick=route] img{width:12cqw;height:12cqw;border-radius:2.5cqw}
+#controls [data-quick=route] svg{transform:rotate(180deg);width:6cqw;opacity:.7}
+
+#controls [data-quick=sound]{position:relative;cursor:pointer}
+#controls #volume{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+#controls #volume svg{display:none}

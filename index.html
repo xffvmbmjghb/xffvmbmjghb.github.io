@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-Hant" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<title>台北車站 BL12 · 板南線月台漫遊</title>
+<meta name="description" content="第一人稱走進台北車站 B3，在板南線第 3、4 月台等車。末班車離站後，打開手機手電筒，走過寂靜的月台。">
+<link rel="canonical" href="https://taipei-main-station.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="台北車站 BL12">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://taipei-main-station.pages.dev/">
+<meta property="og:title" content="台北車站 BL12 · 板南線月台漫遊">
+<meta property="og:description" content="第一人稱走進台北車站 B3，在板南線第 3、4 月台等車。末班車離站後，打開手機手電筒，走過寂靜的月台。">
+<meta property="og:image" content="https://taipei-main-station.pages.dev/bl12-b3.jpg">
+<meta property="og:image:secure_url" content="https://taipei-main-station.pages.dev/bl12-b3.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="台北車站板南線月台的遊戲畫面，乘客與即時資訊看板。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="台北車站 BL12 · 板南線月台漫遊">
+<meta name="twitter:description" content="第一人稱走進台北車站 B3，在板南線第 3、4 月台等車。末班車離站後，打開手機手電筒，走過寂靜的月台。">
+<meta name="twitter:image" content="https://taipei-main-station.pages.dev/bl12-b3.jpg">
+<meta name="twitter:image:alt" content="台北車站板南線月台的遊戲畫面，乘客與即時資訊看板。">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101216">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="station.css">
+<link rel="stylesheet" href="phone/phone.css">
+<link rel="stylesheet" href="phone/utilities.css">
+<link rel="stylesheet" href="phone/browser.css">
+<link rel="stylesheet" href="phone/control-center.css">
+<link rel="stylesheet" href="phone/metro.css">
+<link rel="stylesheet" href="phone/cui.css">
+<link rel="stylesheet" href="quality.css">
+  <script type="module" crossorigin src="/assets/index-C2Ho65uZ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DXr0edzJ.css">
+</head>
+<body>
+<canvas tabindex="0" id="game" aria-label="台北車站 BL12"></canvas>
+<div id="loader">
+ <div><img src="favicon.svg" width="66" height="66" alt=""><h1>台北車站<small>TAIPEI MAIN STATION</small></h1></div>
+ <progress max="1" value="0" aria-label="載入月台"></progress>
+ <p role="status" id="loadStatus"></p>
+ <button type="button" id="retry" hidden>重新載入</button>
+</div>
+<div id="pad" aria-hidden="true">
+ <div id="stick"></div>
+</div>
+<div id="utility"><button id="quality" type="button" aria-label="畫質與光照" title="畫質與光照 (G)" aria-keyshortcuts="G" aria-haspopup="dialog" aria-expanded="false">
+ <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8M17 7h3M4 17h3M12 17h8"/><circle cx="14.5" cy="7" r="2.2"/><circle cx="9.5" cy="17" r="2.2"/></svg>
+</button><button id="volume" type="button" aria-label="靜音" title="靜音" aria-keyshortcuts="V" aria-pressed="true">
+ <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/>
+  <path class="waves" d="M16 8a6 6 0 0 1 0 8m2.5-11a10 10 0 0 1 0 14"/>
+  <path class="quiet" d="M16 9l5 6m0-6-5 6"/>
+ </svg>
+</button></div>
+<div id="captions" aria-live="polite"></div>
+<div id="meals" hidden><button></button><button></button><button></button><button></button><button></button><button></button></div>
+<div id="buttons">
+ <button id="chair" aria-keyshortcuts="C" class="rideBtn" hidden>
+ <svg viewBox="0 0 24 24"><path d="M4 4a2 2 0 0 1 4 0l1.2 7H17a2 2 0 0 1 0 4H8.5a3 3 0 0 1-3-2.5zM7 16v4h13"/><path class="stand" d="M17 9V2m-3 3 3-3 3 3"/></svg><span>坐下</span></button>
+ <button id="bag" aria-keyshortcuts="B" class="rideBtn" hidden>
+ <svg viewBox="0 0 24 24"><path d="M5 8h14l1.1 11a2 2 0 0 1-2 2H5.9a2 2 0 0 1-2-2ZM8.5 10V6a3.5 3.5 0 0 1 7 0v4M9 15q3 3 6 0"/></svg></button>
+ <div id="eat"><button id="bite" aria-keyshortcuts="Space" aria-label="按住吃" class="rideBtn" hidden>
+ <svg viewBox="0 0 24 24"><path d="M2.2 10.4C5.3 5.9 9 6.6 12 8c3-1.4 6.7-2.1 9.8 2.4-1.9 10-17.7 10-19.6 0Z"/><path class="fill" d="M5.6 11.2q6.4-1.5 12.8 0-1.1 6.1-6.4 6.1t-6.4-6.1Z"/></svg></button>
+<button id="toss" aria-keyshortcuts="T" class="rideBtn" hidden>
+ <svg viewBox="0 0 24 24"><circle cx="11" cy="5" r="2.2"/><path d="M11 8.2 10 14.6l-4 6.8M10 14.6l4.4 2.4.6 4.4M10.8 10.2l4.6 2.2M10.8 10.2 6.8 8.6 5 5.2"/><circle class="fill" cx="4.4" cy="3.8" r="1.8"/><path class="arc" d="M15.4 6.8q3.2-5 6.8 1"/></svg></button></div>
+ <button id="phone" aria-expanded="false" aria-label="手機" aria-keyshortcuts="P Tab" title="手機 (P / Tab)" hidden><span id="phoneIcon" aria-hidden="true"></span></button></div>
+<div id="notice" role="status"></div>
+<div id="foodHint" role="status" hidden></div>
+<div id="hand" inert>
+ <div id="surface">
+  <div id="display">
+    <div id="home"></div>
+    <div id="apps"></div>
+    <section id="controls" aria-label="控制中心" hidden></section>
+    <header id="status"><b></b><i></i><button id="quick" aria-label="控制中心" title="控制中心 Q" aria-expanded="false" aria-controls="controls"></button></header>
+    <button id="swipe" aria-label="回到主畫面"></button>
+  </div>
+ </div>
+</div>
+<button type="button" id="visit" hidden><kbd>Enter</kbd><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4 9 15M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></button>
+<script data-mobile-web>
+// Install before the app's scripts. No fetch, sound or storage access on import.
+window.mobileWeb = (() => {
+  'use strict'
+  const request = window.fetch.bind(window)
+  const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const channels = new Set()
+  let away = false, fallback
+
+  // WebKit without a writable AudioSession can route Web Audio through the
+  // media channel while a local silent WAV plays. Use one element per page.
+  function silentWav() {
+    const u16 = n => String.fromCharCode(n & 255, n >>> 8 & 255)
+    const u32 = n => u16(n) + u16(n >>> 16)
+    const rate = 8000, samples = '\0'.repeat(2 * rate)
+    return 'data:audio/wav;base64,' + btoa('RIFF' + u32(36 + samples.length) +
+      'WAVEfmt ' + u32(16) + u16(1) + u16(1) + u32(rate) + u32(2 * rate) +
+      u16(2) + u16(16) + 'data' + u32(samples.length) + samples)
+  }
+  function route() {
+    const active = channels.size > 0 && !document.hidden && !away
+    const type = active ? 'playback' : 'ambient'
+    try {
+      const session = navigator.audioSession
+      if (session && session.type !== type) session.type = type
+      if (session && session.type === type) {
+        fallback?.pause()
+        return
+      }
+    } catch { /* Some web views expose a read-only session. */ }
+    if (!apple) return
+    try {
+      if (!active) { fallback?.pause(); return }
+      if (!fallback) {
+        fallback = new Audio(silentWav())
+        fallback.loop = true
+        fallback.setAttribute('playsinline', '')
+      }
+      if (fallback.paused) fallback.play()?.catch(() => {})
+    } catch { /* Audio is optional. A later gesture can retry. */ }
+  }
+  // Call from the same gesture as AudioContext.resume(), including touchend.
+  // Independent mixers can be muted without silencing one another.
+  function playback(channel, enabled = true) {
+    if (enabled) channels.add(channel)
+    else if (!channels.delete(channel)) return
+    route()
+  }
+  function refresh() { if (channels.size) route() }
+  document.addEventListener('visibilitychange', refresh)
+  window.addEventListener('pagehide', () => { away = true; refresh() })
+  window.addEventListener('pageshow', () => { away = false; refresh() })
+  for (const name of ['pointerup', 'touchend', 'keydown', 'click']) {
+    window.addEventListener(name, e => { if (e.isTrusted) refresh() }, {capture:true, passive:true})
+  }
+
+  // A slow player can still finish. Count only visible time without progress.
+  // The watchdog is installed before any external script or module graph.
+  function watchStartup({loader, canvas, status, retry, onLoss}) {
+    const bar = loader.querySelector('progress'), initial = status.textContent
+    let timer, last = -1, done = false, failed = false, waiting = false
+    const reload = () => location.reload()
+    const label = retry.textContent
+    function offer(text, action = reload, title = label) {
+      clearTimeout(timer)
+      status.textContent = text
+      retry.textContent = title
+      retry.onclick = action
+      retry.hidden = false
+    }
+    function watch() {
+      clearTimeout(timer)
+      if (failed || done || waiting || document.hidden) return
+      timer = setTimeout(() => {
+        if (!document.hidden) offer('載入時間較長，可以繼續等待或重新載入。')
+      }, 30000)
+    }
+    function progress(value) {
+      if (done || failed || waiting || value <= last) return
+      last = value
+      bar.value = Math.min(.98, value)
+      status.textContent = initial
+      retry.hidden = true
+      watch()
+    }
+    function fail(reason) {
+      if (failed || done) return
+      failed = true
+      console.error(reason)
+      loader.classList.add('error')
+      offer(/WebGL|WebAssembly|hardware acceleration/i.test(String(reason))
+        ? '無法啟動 3D 畫面，請用 Safari 或 Chrome 開啟。'
+        : '載入失敗，請檢查網路或用 Safari、Chrome 開啟。')
+    }
+    function reconnect(resolve) {
+      if (failed || done) return
+      waiting = true
+      loader.classList.add('error')
+      offer('下載中斷，請檢查網路連線後再試一次。', () => {
+        if (failed || done) return
+        waiting = false
+        loader.classList.remove('error')
+        status.textContent = initial
+        retry.hidden = true
+        watch()
+        resolve()
+      }, '重試')
+    }
+    function ready() {
+      if (failed || done) return
+      done = true
+      clearTimeout(timer)
+      bar.value = 1
+      retry.hidden = true
+      loader.inert = true
+      document.body.classList.add('ready')
+    }
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault()
+      if (failed) return
+      failed = true
+      loader.inert = false
+      document.body.classList.remove('ready')
+      loader.classList.add('error')
+      offer('畫面中斷，請重新載入。')
+      onLoss?.()
+    })
+    window.addEventListener('error', event => {
+      if (event.target?.tagName === 'SCRIPT') fail('Script unavailable: ' + event.target.src)
+    }, true)
+    document.addEventListener('visibilitychange', watch)
+    progress(0)
+    return {progress, fail, ready, reconnect, get failed() { return failed }}
+  }
+
+  // Stage an individual part before exposing it to the player. A failed
+  // or truncated transfer can then restart without emitting duplicate bytes.
+  async function download(url, options, size) {
+    for (let attempt = 0; ; ++attempt) {
+      const controller = new AbortController()
+      const abort = () => controller.abort()
+      const signal = options?.signal
+      let timer
+      const arm = () => {
+        clearTimeout(timer)
+        timer = setTimeout(abort, 25000)
+      }
+      if (signal?.aborted) throw new Error('Cancelled')
+      signal?.addEventListener('abort', abort, {once:true})
+      try {
+        arm()
+        const r = await request(url, {...options, signal:controller.signal, ...(attempt ? {cache:'reload'} : {})})
+        if (!r.ok) throw new Error('HTTP ' + r.status)
+        if (r.body?.getReader) {
+          const bytes = size && new Uint8Array(size), chunks = [], reader = r.body.getReader()
+          let offset = 0
+          for (;;) {
+            const {value, done} = await reader.read()
+            if (done) break
+            if (value.length) arm()
+            if (size) bytes.set(value, offset)
+            else chunks.push(value)
+            offset += value.length
+          }
+          if (!offset || (size && offset !== size)) throw new Error('Truncated data')
+          return bytes || new Uint8Array(await new Blob(chunks).arrayBuffer())
+        }
+        const bytes = new Uint8Array(await r.arrayBuffer())
+        if (!bytes.length || (size && bytes.length !== size)) throw new Error('Invalid data')
+        return bytes
+      } catch (error) {
+        abort()
+        if (attempt || signal?.aborted) throw error
+      } finally {
+        clearTimeout(timer)
+        signal?.removeEventListener('abort', abort)
+      }
+    }
+  }
+  return {playback, watchStartup, download}
+})()
+</script>
+<script>
+  window.stationLoad = mobileWeb.watchStartup({
+    loader:document.getElementById('loader'), canvas:document.getElementById('game'),
+    status:document.getElementById('loadStatus'), retry:document.getElementById('retry'),
+    onLoss:() => window.dispatchEvent(new Event('stationlost'))
+  })
+  // A web view may forbid history changes even for a same-origin URL.
+  if (location.search) {
+    try { history.replaceState(history.state, '', location.pathname + location.hash) } catch {}
+  }
+</script>
+<script src="posters.js"></script>
+<script src="station.js"></script>
+<script src="quality.js"></script>
+</body>
+</html>

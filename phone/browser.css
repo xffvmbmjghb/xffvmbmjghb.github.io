@@ -1,0 +1,56 @@
+/* In-phone browser. Keep an unscaled 390 CSS px wide document inside
+   the handset so embedded pages use their own mobile layout. */
+#apps .stack.voyager{--link:#056bdb;--kbd:0px;--paper:#f2f4f8;padding-top:12.6cqw;background:var(--paper);color:#151720;color-scheme:light;container-type:inline-size}
+.voyager .viewport{min-width:0;flex:1;min-height:0;position:relative;overflow:hidden;background:white}
+.voyager iframe{position:absolute;top:0;left:0;display:block;border:0;transform-origin:0 0;touch-action:auto;background:white}
+.voyager .glass{flex:none;background:#f7f8fce8;border-top:1px solid #aeb7be60;padding:2.3cqw 3.5cqw 8.1cqw;z-index:1;box-shadow:0 -3cqw 7cqw #00000004}
+.voyager.typing .glass{transform:translateY(calc(-1 * var(--kbd)))}
+.voyager.tabbed .glass{display:none}
+.voyager .glass nav,.webTabs footer{display:flex;justify-content:space-between;padding:1.4cqw .35cqw .5cqw;color:var(--link)}
+.voyager .glass button,.webTabs footer button{width:11.8cqw;height:10.4cqw}
+.voyager .glass button:disabled{opacity:.27}
+#locationBox{position:relative;display:flex;align-items:center;background:white;border-radius:3.45cqw;box-shadow:0 .55cqw 2cqw #00000014,0 0 .6cqw #0001;height:11.8cqw;overflow:hidden}
+#locationBox input{flex:1;font:400 max(16px,4.2cqw)/1.1 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;user-select:text;-webkit-user-select:text;color:#16191e;width:10cqw;text-align:center;text-overflow:ellipsis;background:transparent;height:100%;caret-color:var(--link)}
+#locationBox input:focus{text-align:left}
+#locationBox input::-webkit-search-cancel-button{display:none}
+#locationBox button svg{height:5.3cqw;width:5.3cqw}
+#locationBox button{color:#454d54}
+#locationBox button[aria-pressed=true],#locationBox .send{color:var(--link)}
+#locationBox .send,.voyager.typing [data-web=reload]{display:none}
+.voyager.typing #locationBox .send{display:grid}
+#locationBox progress{position:absolute;bottom:0;left:0;height:.68cqw;width:100%;border:none;background:transparent;color:var(--link);appearance:none}
+#locationBox progress::-webkit-progress-bar{background:transparent}
+#locationBox progress::-webkit-progress-value{background:var(--link);transition:width .23s}
+.voyager .webStart{background:linear-gradient(145deg,#e6ecfa,#faeff1 64%,#eff4f9);padding:5.7cqw}
+.webStart h2{font-weight:700;font-size:5.3cqw;letter-spacing:.04cqw;margin:4cqw 0}
+.webStart .sites{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.webStart .sites button{display:flex;flex-direction:column;gap:2cqw;align-items:center}
+#hand .webStart .sites button>span{font-size:3.24cqw;white-space:nowrap}
+.sites i{display:grid;width:16.4cqw;height:16.4cqw;border-radius:3.95cqw;overflow:hidden;align-items:center;box-shadow:0 1cqw 2cqw #0c152014,inset 0 0 0 1px #fff6;font-style:normal;background:white}
+.sites button:first-child i{font:8.6cqw Georgia,serif;color:#1f2023}
+.sites button:first-child b{font-weight:400}
+.sites i img{display:block;width:100%;height:100%;object-fit:cover}
+.sites button:nth-child(3) i{background:#0757a1;color:#fff;font-size:4.4cqw;font-family:Arial,sans-serif}
+.sites b span{font-weight:400}
+.sites button:last-child i{background:#162b21;color:#ece5cf;font:9.6cqw Georgia,serif}
+.sites button:last-child b{font-weight:400}
+.webStart .stars{margin-top:7cqw;display:flex;flex-direction:column;gap:.3cqw;border-radius:4cqw;overflow:hidden}
+.webStart .stars:empty{margin-top:11cqw}
+.webStart .stars button,.webTabs section div>button:first-child{display:block;overflow:hidden;text-align:left;background:#fffc;padding:2.65cqw 3.2cqw;flex:1;min-width:0}
+.webStart .stars b,.webTabs b,.webStart .stars small,.webTabs small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:3.9cqw;font-weight:560}
+.webStart .stars small,.webTabs small{color:#77808c;font-size:3.25cqw;font-weight:440;margin-top:.7cqw}
+.webStart .nightAd{width:100%;margin-bottom:4cqw;display:block;background:#fff;border-radius:4cqw;overflow:hidden;box-shadow:0 1.5cqw 6cqw #45204618;text-align:left}
+.webStart .nightAd img{display:block;width:100%;height:auto;aspect-ratio:3;object-fit:cover}
+.nightAd>span{display:flex;justify-content:space-between;align-items:center;padding:3.25cqw;font-weight:600;font-size:4cqw}
+.nightAd small{color:#6b6c74;font-size:3.4cqw;font-weight:400}
+.voyager .webAway{display:flex;flex-flow:column;justify-content:center;background:#f1f3f8;padding:6cqw}
+.voyager .webAway a{display:flex;align-items:center;flex-direction:column;gap:2.65cqw;color:#1d2531}
+.voyager .webAway span{font-size:5.2cqw;font-weight:630;overflow-wrap:anywhere}
+.voyager .webAway b{display:flex;align-items:center;gap:1.2cqw;background:var(--link);color:#fff;padding:2.5cqw 4cqw;border-radius:5.2cqw;font-size:4cqw;font-weight:480}
+#apps .webAway b svg{width:4cqw;height:4cqw}
+.voyager .webTabs{background:#eef1f6;display:flex;flex-direction:column;padding:3cqw 3.8cqw 8.4cqw}
+.webTabs header{font-size:5.1cqw;font-weight:600;text-align:center;padding:2cqw}
+.webTabs section{flex:1}
+.webTabs section div{display:flex;align-items:center;background:white;border-radius:3.65cqw;margin-top:2.5cqw;overflow:hidden;border:.57cqw solid transparent;padding:1cqw}
+.webTabs section div.current{border-color:var(--link)}
+.webTabs section div>button:last-child{width:12cqw;height:10cqw;color:#606570}

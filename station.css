@@ -1,0 +1,122 @@
+:root{color-scheme:dark;--safe:max(18px,env(safe-area-inset-right));--base:max(20px,env(safe-area-inset-bottom));--edge:clamp(42px,5.8vh,54px);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* The handset parks outside the viewport. Hidden overflow can still scroll
+   to a focused button during the lift and carry the WebGL canvas with it. */
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overflow:clip;background:#10252c;color:white;user-select:none;-webkit-user-select:none;overscroll-behavior:none;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;appearance:none;background:none;border:0;padding:0;display:grid;place-items:center;outline-offset:2px}
+button:active{filter:brightness(.79)}
+button:focus-visible{outline:2px solid #ffcc63}
+button[disabled]{opacity:.38;cursor:default}
+svg{display:block}
+#game{display:block;width:100vw;height:100vh;height:100dvh;outline:none;touch-action:none}
+#chair,#phone{touch-action:none;-webkit-touch-callout:none}
+#buttons svg,#utility svg{pointer-events:none}
+#buttons,#utility{position:absolute;right:var(--safe);bottom:var(--base);display:flex;gap:10px;transition:transform .32s,opacity .22s}
+#utility{top:max(16px,env(safe-area-inset-top));bottom:auto;gap:8px}
+#utility button,#buttons button{width:var(--edge);height:var(--edge);border-radius:50%;color:white;background:rgba(15,25,30,.61);border:1px solid #fff4;box-shadow:0 3px 18px #0002;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#utility button{width:38px;height:38px}
+#buttons button:hover,#utility button:hover{background:#122125b8}
+#buttons #phone{background:#fdfbf5;color:#18353a}
+#buttons #chair.up{background:#088675}
+#pad{position:absolute;left:max(23px,env(safe-area-inset-left));bottom:var(--base);width:112px;height:112px;border-radius:50%;border:1px solid #fffb;background:#091b2636;display:none;touch-action:none;box-shadow:0 0 20px #0001 inset}
+#stick{position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:#fff7;border:1px solid #fffc;pointer-events:none}
+.ready.touch #pad{display:block}
+#visit,#notice{position:absolute;pointer-events:none;left:50%;transform:translate(-50%,0);background:#0e1a21d9;border-radius:30px;padding:10px 18px;white-space:nowrap;font-weight:600;font-size:14px;box-shadow:0 3px 20px #0002}
+#visit{bottom:calc(var(--base) + 12px);pointer-events:auto;display:flex;gap:9px;align-items:center;z-index:2}
+#notice{top:calc(max(22px,env(safe-area-inset-top)) + 5px);max-width:88vw;overflow:hidden;text-overflow:ellipsis}
+#visit[hidden],#notice:empty,.raised #visit{display:none}
+#loader{position:absolute;inset:0;background:#0a292f;display:grid;place-content:center;gap:29px;transition:opacity .4s}
+#loader div{display:flex;gap:16px;align-items:center}
+#loader h1{font-size:27px;letter-spacing:4px;margin:0}
+#loader small{display:block;font-size:11px;letter-spacing:4.6px;color:#7ed5c9;margin-top:5px}
+#loader progress{appearance:none;width:100%;height:3px;overflow:hidden;border:0;background:#ffffff24;border-radius:3px}
+#loader progress::-webkit-progress-bar{background:#ffffff24}
+#loader progress::-webkit-progress-value{background:#ffc541}
+#loader.error{z-index:9999}
+#loader.error progress,#loader [hidden],#loadStatus:empty{display:none}
+#loader>div{justify-content:center}
+#loadStatus{max-width:min(82vw,265px);text-align:center;font-size:14px;line-height:1.5;color:#bcece4;margin:0}
+#retry{justify-self:center;min-height:44px;min-width:120px;background:#ffc541;color:#10252c;border-radius:8px;font-weight:600;touch-action:manipulation}
+.ready #loader{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+/* Allow two rows for the actions next to the stick on narrow phones. */
+@media(max-width:430px){
+ .touch #buttons{width:calc(100vw - 151px - var(--safe));flex-wrap:wrap-reverse;justify-content:flex-end;gap:6px}
+ .touch #buttons button{width:39px;height:39px}
+}
+@media(orientation:portrait){
+ .touch.raised #buttons{width:calc(100vw - 141px - var(--safe));right:var(--safe);bottom:var(--base);transform:none;justify-content:flex-end;flex-wrap:wrap-reverse;gap:7px}
+ .touch.raised #buttons button{width:38px;height:38px}
+}
+@media(orientation:landscape) and (max-width:850px){
+ .touch.raised #buttons{width:104px;flex-wrap:wrap-reverse;justify-content:flex-end;gap:7px}
+}
+
+/* Breakfast, in the same thumb reach as the phone. */
+#meals{position:fixed;inset:0;pointer-events:none;z-index:1}
+#meals button{position:absolute;left:0;top:0;pointer-events:auto;border-radius:12px}
+#bag,#meals button,#bite{touch-action:none;-webkit-touch-callout:none}
+#buttons #bag[aria-pressed=true]{background:#088675}
+#bag[aria-busy=true] svg{animation:bagLoad .65s ease-in-out infinite alternate}
+@keyframes bagLoad{to{transform:translateY(-4px);opacity:.45}}
+#captions{position:absolute;z-index:2;top:max(64px,11vh);left:50%;transform:translateX(-50%);width:max-content;max-width:86vw;background:#111d21d9;border-radius:17px;padding:9px 16px;font-size:clamp(14px,2.2vh,18px);font-weight:600;pointer-events:none;white-space:pre-line}
+#bite{z-index:2;padding:13px 22px;border-radius:28px;font-weight:650;color:#123035;background:linear-gradient(to right,#ffce62 calc(var(--step,0) * 100%),#f6fffa 0);box-shadow:0 2px 18px #0003}
+#bite.held{box-shadow:0 0 0 2px white,0 3px 12px #0003}
+#bite[hidden],#meals button[hidden],.breakfast #visit,.raised #buttons #bag,#captions:empty,.raised :is(#meals,#bite),body:not(.ready) :is(#buttons,#utility){display:none}
+@media(max-width:440px){.touch #buttons #bag~#phone{flex-shrink:0}}
+canvas.over-ad{cursor:pointer}
+body.locked #visit{pointer-events:none}
+#visit svg{width:17px;height:17px}
+#visit kbd{border:1px solid #ffffffba;border-bottom-width:2px;padding:1px 6px 2px;border-radius:5px;font:600 12px system-ui}
+body.touch #visit{height:44px}
+body.touch #visit kbd{display:none}
+body.aiming:after{content:"";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;box-shadow:0 0 0 1px #0009,0 0 3px #0005;background:#fff;pointer-events:none}
+
+[hidden],#chair span,#chair:not(.up) .stand,#volume.off .waves,.onboard #visit,body.onboard.aiming:after,body.raised.aiming:after{display:none!important}
+#volume.off .quiet{display:block!important}
+#volume:not(.off) .quiet{display:none!important}
+#utility{z-index:3}
+#loader{z-index:4}
+#notice{z-index:3;max-width:calc(100vw - 132px);font-size:clamp(14px,2.2vh,18px);padding:9px 16px;white-space:normal;text-align:center;width:max-content}
+#game{cursor:grab}
+#pad{pointer-events:none}
+#visit svg,.rideBtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.9;pointer-events:none}
+#visit svg{width:17px;height:17px}
+#buttons{pointer-events:none;align-items:center}
+#buttons button{pointer-events:auto}
+#phoneIcon{display:grid;pointer-events:none}
+#meals button:focus-visible{outline:2px solid #ffdb78}
+body.choosing #pad:not(.engaged){opacity:.21}
+#bite span{pointer-events:none}
+#bite.busy{opacity:.84}
+@media(max-width:650px){#visit{bottom:145px}#notice{top:62px}}
+@media(max-height:490px){#pad{transform:scale(.84);transform-origin:left bottom}}
+@media(prefers-reduced-motion:reduce){#loader,#pad{transition:none!important}}
+/* Keep a small sight only while the pointer is captured in the car. */
+body.ready.locked.onboard:not(.raised)::before{content:"";position:fixed;z-index:1;left:50%;top:50%;width:5px;height:5px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #1021308c;background:#ffffffdc;pointer-events:none}
+@media(max-width:410px){
+ .touch:not(.raised) #buttons{gap:6px;--edge:clamp(40px,11.65vw,46px);right:max(11px,env(safe-area-inset-right))}
+ .touch #pad{left:max(11px,env(safe-area-inset-left));transform-origin:left bottom;transform:scale(.86)}
+}
+
+/* (2026-12-18) Throwing breakfast: the button, its aim mark at the screen centre (red on a rider in range),
+   the bag locked while an empty is in hand, and the short hint after pressing it. */
+#buttons #toss.target{background:#c23a32}
+body.tossing:after{content:"";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;border:2px solid #fffd;box-shadow:0 0 0 1px #0007,inset 0 0 0 1px #0005;pointer-events:none;z-index:3}
+body.tossing.tossTarget:after{border-color:#ff5a4e;width:18px;height:18px}
+body.raised.tossing:after{display:none}
+#buttons #bag.locked{opacity:.55}
+#foodHint{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(var(--base) + var(--edge) + 70px);padding:8px 14px;border-radius:18px;background:rgba(15,25,30,.78);color:#fff;font-size:15px;font-weight:600;white-space:nowrap;pointer-events:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+/* On a phone the bite button sits higher (base + 102px): keep the hint above it. */
+@media(max-width:440px){.touch #foodHint{bottom:calc(var(--base) + 160px)}}
+/* (2026-12-18) One row: the eat button (a mouth) sits beside the throw button (a figure winding up, with its
+   throw line). While food is in hand both keep their slots, also while one is hidden mid-bite or once only the
+   empty is left, so neither moves under a finger. */
+#eat{display:flex;gap:inherit;align-items:center}
+body:not(.holding) #eat,.raised #eat{display:none}
+.holding #eat>:is(#bite,#toss)[hidden]{display:inline-block!important;visibility:hidden}
+#buttons #bite,#buttons #bite:hover{padding:0;color:#123035;background:linear-gradient(to right,#ffce62 calc(var(--step,0) * 100%),#f6fffa 0);backdrop-filter:none;-webkit-backdrop-filter:none}
+#buttons #bite svg{width:26px;height:26px}
+.rideBtn svg .fill{fill:currentColor;stroke:none}
+.rideBtn svg .arc{stroke-dasharray:1.3 2.2;stroke-width:1.7}
+/* One row on narrow phones too: the row runs from just right of the (scaled) stick to the edge. */
+@media(max-width:410px){.touch:not(.raised) #buttons{width:calc(100vw - 119px - max(11px,env(safe-area-inset-right)))}}
